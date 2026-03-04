@@ -1,8 +1,7 @@
 # [Home](Home)
 
 ## Start Here
-
-### [Installation](https://github.com/karsyboy/color-ssh/wiki/Installation)
+* [Installation](https://github.com/karsyboy/color-ssh/wiki/Installation)
 ### [Getting Started](https://github.com/karsyboy/color-ssh/wiki/Getting-Started)
 ### [CLI Usage](https://github.com/karsyboy/color-ssh/wiki/CLI-Usage)
 
