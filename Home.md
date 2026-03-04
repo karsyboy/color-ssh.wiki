@@ -4,19 +4,19 @@ This wiki is the user guide for `color-ssh` (`cossh`): install it, configure it,
 
 ## Start Here
 
-1. [Installation](Installation.md)
-2. [Getting Started](Getting-started.md)
-3. [CLI Usage](cli-usage.md)
+1. [Installation](https://github.com/karsyboy/color-ssh/wiki/Installation)
+2. [Getting Started](https://github.com/karsyboy/color-ssh/wiki/Getting-Started)
+3. [CLI Usage](https://github.com/karsyboy/color-ssh/wiki/CLI-Usage)
 
 ## Core Guides
 
-- [Configuration](configuration.md)
-- [Inventory System](inventory-system.md)
-- [Supported Protocols](supported-protocols.md)
-- [TUI Guide](tui-guide.md)
-- [Examples](examples.md)
-- [Troubleshooting](troubleshooting.md)
+- [Configuration](https://github.com/karsyboy/color-ssh/wiki/Configuration)
+- [Inventory System](https://github.com/karsyboy/color-ssh/wiki/Inventory-System)
+- [Supported Protocols](https://github.com/karsyboy/color-ssh/wiki/Supported-Protocols)
+- [TUI Guide](https://github.com/karsyboy/color-ssh/wiki/TUI-Guide)
+- [Examples](https://github.com/karsyboy/color-ssh/wiki/Example)
+- [Troubleshooting](https://github.com/karsyboy/color-ssh/wiki/Troubleshooting)
 
 ## Developer Docs
 
-- [Developer Docs Index](developer/README.md)
+- [Developer Docs Index](https://github.com/karsyboy/color-ssh/wiki/Developer)
