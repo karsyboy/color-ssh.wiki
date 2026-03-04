@@ -40,4 +40,4 @@ cossh --help
 
 ## Optional: shell completion
 
-Completion scripts for fish and zsh are in [shell-completion/README.md](../shell-completion/README.md).
+Completion scripts for fish and zsh are in [shell-completion/README.md](https://github.com/karsyboy/color-ssh/blob/main/shell-completion/README.md).
