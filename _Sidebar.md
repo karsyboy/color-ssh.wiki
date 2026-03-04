@@ -1,18 +1,31 @@
-# [Home](Home)
+# Color SSH Wiki
 
-## Start Here
-* [Installation](https://github.com/karsyboy/color-ssh/wiki/Installation)
-### [Getting Started](https://github.com/karsyboy/color-ssh/wiki/Getting-Started)
-### [CLI Usage](https://github.com/karsyboy/color-ssh/wiki/CLI-Usage)
+- [Home](Home)
 
-## Core Guides
+<details open>
+<summary><strong>Start Here</strong></summary>
 
-### [Configuration](https://github.com/karsyboy/color-ssh/wiki/Configuration)
-### [Inventory System](https://github.com/karsyboy/color-ssh/wiki/Inventory-System)
-### [Supported Protocols](https://github.com/karsyboy/color-ssh/wiki/Supported-Protocols)
-### [TUI Guide](https://github.com/karsyboy/color-ssh/wiki/TUI-Guide)
-### [Examples](https://github.com/karsyboy/color-ssh/wiki/Example)
-### [Troubleshooting](https://github.com/karsyboy/color-ssh/wiki/Troubleshooting)
+- [Installation](Installation)
+- [Getting Started](Getting-Started)
+- [CLI Usage](CLI-Usage)
 
-## Developer Docs
-### [Developer Docs Index](https://github.com/karsyboy/color-ssh/wiki/Developer)
+</details>
+
+<details>
+<summary><strong>Core Guides</strong></summary>
+
+- [Configuration](Configuration)
+- [Inventory System](Inventory-System)
+- [Supported Protocols](Supported-Protocols)
+- [TUI Guide](TUI-Guide)
+- [Examples](Example)
+- [Troubleshooting](Troubleshooting)
+
+</details>
+
+<details>
+<summary><strong>Developer Docs</strong></summary>
+
+- [Developer](Developer)
+
+</details>
