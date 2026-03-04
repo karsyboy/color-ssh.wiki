@@ -37,7 +37,7 @@ cossh
 - Select a host with arrow keys.
 - Press `Enter` to open a tab.
 
-Full keymap: [TUI Guide](tui-guide.md).
+Full keymap: [TUI Guide](https://github.com/karsyboy/color-ssh/wiki/TUI-Guide).
 
 ## 4) Launch direct SSH
 
