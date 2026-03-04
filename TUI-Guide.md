@@ -197,7 +197,7 @@ Terminal pane:
 
 This guide focuses on interactive behavior and keybindings. For setup details:
 
-- Inventory format and includes: [Inventory System](inventory-system.md)
-- TUI-related config keys: [Configuration](configuration.md)
-- First-run flow and minimal examples: [Getting Started](getting-started.md)
-- Vault and command reference: [CLI Usage](cli-usage.md)
+- Inventory format and includes: [Inventory System](https://github.com/karsyboy/color-ssh/wiki/Inventory-System)
+- TUI-related config keys: [Configuration](https://github.com/karsyboy/color-ssh/wiki/Configuration)
+- First-run flow and minimal examples: [Getting Started](https://github.com/karsyboy/color-ssh/wiki/Getting-Started)
+- Vault and command reference: [CLI Usage](https://github.com/karsyboy/color-ssh/wiki/CLI-Usage)
