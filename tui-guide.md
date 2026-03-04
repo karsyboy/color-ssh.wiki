@@ -1,0 +1,203 @@
+# TUI Guide
+
+This guide explains how to use the interactive TUI (session manager) in `color-ssh` (`cossh`) as an end user.
+
+## Start the TUI
+
+Use one of these commands:
+
+```bash
+cossh
+cossh -d
+cossh -dd
+```
+
+Notes:
+
+- `cossh` starts the interactive session manager.
+- `cossh -d` also starts the session manager, with safe debug logging enabled.
+- `cossh -dd` starts the session manager with raw debug logging enabled for troubleshooting regex/highlighting issues.
+- If you run the SSH subcommand (for example `cossh ssh user@host`), `cossh` runs direct connection mode instead of opening the TUI.
+- Raw debug logging may capture terminal content, CLI arguments, and secrets in `~/.color-ssh/logs/cossh.log`.
+
+## Understand the Layout
+
+The TUI has these areas:
+
+- Host panel (left): inventory host tree and optional host info pane.
+- Main pane (right): host details (when no tabs are open) or terminal tabs (when sessions are open).
+- Tab bar: appears at the top of the main pane when tabs are open.
+- Status bar (bottom): active context and key hints.
+
+Focus matters:
+
+- Manager focus: keys control host tree and manager UI.
+- Terminal focus: keys mostly go to the active SSH terminal tab.
+
+Switch focus:
+
+- `Shift+Tab`: toggle between manager and terminal focus (when tabs exist).
+
+## Host Manager Basics
+
+Typical flow:
+
+1. Use arrow keys to select a host or folder.
+2. Press `Enter` on a host to open it in a new tab.
+3. Press `Shift+Tab` to move focus to the terminal tab.
+
+Manager keybindings:
+
+| Key | Action |
+| --- | --- |
+| `Up` / `Down` | Move selection |
+| `PageUp` / `PageDown` | Move by page |
+| `Home` / `End` | Jump to top/bottom |
+| `Left` | Collapse selected folder |
+| `Right` | Expand selected folder |
+| `Enter` | Toggle folder, or open selected host |
+| `c` | Collapse/expand all folders (when no filter is active) |
+| `i` | Toggle host info pane |
+| `q` | Open Quick Connect modal |
+| `v` | Unlock the shared password vault, or view its status if already unlocked |
+| `Ctrl+F` | Start host search mode |
+| `Ctrl+Left` / `Ctrl+Right` | Resize host panel width |
+| `Shift+Tab` | Switch focus to terminal tabs |
+| `Ctrl+Q` | Quit TUI |
+
+Filter clearing:
+
+- In manager mode, `Ctrl+C` clears the current host filter if one exists.
+
+## Host Search Mode
+
+Enter host search from manager focus with `Ctrl+F`.
+
+Host search keys:
+
+| Key | Action |
+| --- | --- |
+| `Type text` | Update filter |
+| `Backspace` | Delete one character |
+| `Enter` | Exit search mode and keep current filter |
+| `Esc` | Exit search mode and clear filter |
+| `Ctrl+C` | Exit search mode and clear filter |
+
+Search behavior:
+
+- Matches inventory `name`, `host`, and `user`.
+- Matching is case-insensitive.
+- Uses strict contiguous matching first; falls back to fuzzy matching if needed.
+- Matching folders auto-expand during search.
+
+## Terminal Tabs
+
+After opening a host, a tab appears in the main pane.
+
+Terminal/tab keybindings:
+
+| Key | Action |
+| --- | --- |
+| `Shift+Tab` | Move focus back to manager |
+| `Alt+Left` / `Alt+Right` | Switch active tab |
+| `Ctrl+Left` / `Ctrl+Right` | Move tab left/right (reorder) |
+| `Ctrl+W` | Close current tab |
+| `Ctrl+B` | Show/hide host panel |
+| `Shift+PageUp` / `Shift+PageDown` | Scroll terminal scrollback |
+| `Ctrl+F` | Start terminal search mode (unless remote app mouse mode captures it) |
+| `Alt+C` | Copy current selection to clipboard |
+| `Enter` | Reconnect if session exited; otherwise send Enter to terminal |
+| `Ctrl+O` | Exit TUI and open current host in direct `cossh` mode |
+
+Behavior notes:
+
+- Most keys are forwarded to the remote SSH session while terminal has focus.
+- When you type in terminal focus, scrollback view resets to live output.
+- `Ctrl+Q` does not quit from terminal focus. Use `Shift+Tab`, then `Ctrl+Q`.
+
+## Terminal Search Mode
+
+Enter terminal search with `Ctrl+F` in terminal focus.
+
+Terminal search keys:
+
+| Key | Action |
+| --- | --- |
+| `Type text` | Update search query |
+| `Backspace` | Delete one character |
+| `Enter` / `Down` | Next match |
+| `Up` | Previous match |
+| `Esc` | Clear and exit terminal search |
+
+Search behavior:
+
+- Literal, case-insensitive search over terminal buffer.
+- All matches are highlighted.
+- Current match is highlighted separately and the viewport jumps to it.
+
+## Quick Connect Modal
+
+Open Quick Connect with `q` from manager focus.
+
+Fields:
+
+- `User` (optional)
+- `Host` (required)
+- `Profile` (from discovered config profiles)
+- `SSH Logging` toggle
+- `Connect` action
+
+Quick Connect keys:
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Down` | Next field |
+| `Shift+Tab` / `Up` | Previous field |
+| `Left` / `Right` | Change profile (when Profile field is selected) |
+| `Space` | Toggle SSH logging (when Logging field is selected) |
+| `Enter` | Field-dependent action (toggle/cycle/submit) |
+| `Esc` | Cancel and close modal |
+
+Notes:
+
+- Host is required. If empty, the modal shows an error and keeps focus on `Host`.
+- Profile list is discovered from config filenames like `*.cossh-config.yaml` in the active config directory.
+- `default` profile means no `-P` is passed.
+- SSH logging toggle maps to the `-l` behavior for the connection opened from this modal.
+
+## Mouse Controls
+
+Host panel:
+
+- Click a row to select.
+- Click a folder to expand/collapse.
+- Double-click a host to open a tab.
+- Mouse wheel over host list moves selection.
+- Drag host list scrollbar thumb to scroll long lists.
+- Drag vertical divider between host panel and main pane to resize width.
+- Drag horizontal divider above info pane to resize info pane height.
+
+Tab bar:
+
+- Click tab title to focus tab.
+- Click `x` on a tab to close it.
+- Drag a tab title to reorder tabs.
+- Click overflow markers (`<` / `>`) to scroll tab strip.
+- Mouse wheel over tab bar switches tabs.
+
+Terminal pane:
+
+- Drag to select text.
+- Right-click to copy the current selection to clipboard (selection is then cleared).
+- Mouse wheel scrolls scrollback when local mouse handling is active.
+- If the remote app enables mouse reporting (for example full-screen TUIs), mouse events go to the remote app.
+- In remote mouse mode, hold `Shift` (or `Alt`) while dragging to force local text selection.
+
+## Related Setup Docs
+
+This guide focuses on interactive behavior and keybindings. For setup details:
+
+- Inventory format and includes: [Inventory System](inventory-system.md)
+- TUI-related config keys: [Configuration](configuration.md)
+- First-run flow and minimal examples: [Getting Started](getting-started.md)
+- Vault and command reference: [CLI Usage](cli-usage.md)
