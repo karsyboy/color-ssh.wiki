@@ -48,8 +48,8 @@ Unknown top-level keys are rejected.
 
 ## `auth_settings`
 
-- `unlock_idle_timeout_seconds` (default: `900`)
-- `unlock_absolute_timeout_seconds` (default: `28800`)
+- `idle_timeout_seconds` (default: `900`)
+- `session_timeout_seconds` (default: `28800`)
 - `direct_password_autologin` (default: `true`)
 - `tui_password_autologin` (default: `true`)
 
