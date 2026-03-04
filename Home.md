@@ -4,8 +4,8 @@ This wiki is the user guide for `color-ssh` (`cossh`): install it, configure it,
 
 ## Start Here
 
-1. [Installation](installation.md)
-2. [Getting Started](getting-started.md)
+1. [Installation](Installation.md)
+2. [Getting Started](Getting-started.md)
 3. [CLI Usage](cli-usage.md)
 
 ## Core Guides
