@@ -49,9 +49,16 @@ Examples:
 
 ```bash
 cossh rdp desktop01
+cossh rdp --user administrator desktop01
 cossh --pass-entry office_rdp rdp desktop01
 cossh rdp --user administrator --domain ACME desktop01 /f
 ```
+
+RDP password behavior:
+
+- If a vault entry is available from `vault_pass` or `--pass-entry`, `cossh` tries password auto-login.
+- Without a vault password, `cossh` continues with the FreeRDP password prompt.
+- If username is missing, direct RDP prompts for it when an interactive terminal is available.
 
 ### Vault
 

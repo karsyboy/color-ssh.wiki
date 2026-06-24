@@ -60,7 +60,14 @@ Manager keybindings:
 | `i` | Toggle host info pane |
 | `q` | Open Quick Connect modal |
 | `v` | Unlock the shared password vault, or view its status if already unlocked |
-| `Ctrl+F` | Start host search mode |
+| `/` / `Ctrl+F` | Start host search mode |
+| `n` | Create a new host entry |
+| `Ctrl+N` | Create a new folder |
+| `e` | Edit selected host |
+| `Ctrl+C` | Duplicate selected host |
+| `Ctrl+X` | Move selected host to a folder |
+| `Ctrl+R` | Rename selected folder |
+| `Ctrl+D` | Delete selected host or folder |
 | `Ctrl+Left` / `Ctrl+Right` | Resize host panel width |
 | `Shift+Tab` | Switch focus to terminal tabs |
 | `Ctrl+Q` | Quit TUI |
@@ -71,7 +78,7 @@ Filter clearing:
 
 ## Host Search Mode
 
-Enter host search from manager focus with `Ctrl+F`.
+Enter host search from manager focus with `/` or `Ctrl+F`.
 
 Host search keys:
 
@@ -90,9 +97,71 @@ Search behavior:
 - Uses strict contiguous matching first; falls back to fuzzy matching if needed.
 - Matching folders auto-expand during search.
 
+## Inventory Editing
+
+The TUI can edit `~/.color-ssh/cossh-inventory.yaml` and included inventory files.
+
+Host actions:
+
+| Key | Action |
+| --- | --- |
+| `n` | Create host |
+| `e` | Edit selected host |
+| `Ctrl+C` | Duplicate selected host as `<name> (copy)` |
+| `Ctrl+X` | Move selected host to another folder |
+| `Ctrl+D` | Delete selected host after confirmation |
+
+Folder actions:
+
+| Key | Action |
+| --- | --- |
+| `Ctrl+N` | Create folder under the selected folder or host folder |
+| `Ctrl+R` | Rename selected folder or move it to another parent |
+| `Ctrl+D` | Delete selected folder after confirmation |
+
+Right-click also opens a context menu:
+
+- Host rows: edit, duplicate, move, delete, connect.
+- Folder rows: new entry, new folder, rename folder, delete folder.
+- Empty host panel space: new entry or new folder.
+
+## Host Editor
+
+Host editors open as tabs. They use the same tab bar as terminal sessions.
+
+Sections:
+
+- Basic: name, description, protocol, host, user, port.
+- Authentication: profile, vault pass, identity file, identities only.
+- Proxy & Forwarding: proxy jump, proxy command, forward agent, local/remote forwards.
+- Advanced SSH: raw `ssh_options`.
+- RDP: domain and extra FreeRDP args.
+- Placement: folder path for new entries.
+
+Editor keys:
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Down` | Next field |
+| `Shift+Tab` / `Up` | Previous field |
+| `Enter` | Toggle/cycle selected field, open folder picker, or save |
+| `Space` | Toggle collapsible sections and tri-state fields |
+| `Left` / `Right` | Move cursor or cycle protocol/profile/vault choices |
+| `Ctrl+A` | Select all text in the current text field |
+| `Ctrl+E` | Move to end of the current text field |
+| `Ctrl+D` | Delete entry in edit mode |
+| `Esc` | Cancel and close editor |
+
+Notes:
+
+- Switching protocol updates the default port (`22` for SSH, `3389` for RDP) unless you already typed a custom port.
+- List/map fields accept YAML-compatible values, such as `["~/.ssh/id_ed25519"]` or `{StrictHostKeyChecking: ask}`.
+- Saving an existing host updates known fields and preserves unknown custom keys.
+- Selecting profile `default` removes the `profile` key from the saved host.
+
 ## Terminal Tabs
 
-After opening a host, a tab appears in the main pane.
+After opening a host, a tab appears in the main pane. Host editor tabs can appear in the same tab bar.
 
 Terminal/tab keybindings:
 
@@ -139,13 +208,22 @@ Search behavior:
 
 Open Quick Connect with `q` from manager focus.
 
-Fields:
+Quick Connect starts in SSH mode. Change `Protocol` to switch between SSH and RDP.
+
+SSH fields:
 
 - `User` (optional)
 - `Host` (required)
 - `Profile` (from discovered config profiles)
-- `SSH Logging` toggle
-- `Connect` action
+- `SSH Logging`
+
+RDP fields:
+
+- `User` (required)
+- `Host` (required)
+- `Port` (optional)
+- `Domain` (optional)
+- `Password` (optional)
 
 Quick Connect keys:
 
@@ -153,17 +231,37 @@ Quick Connect keys:
 | --- | --- |
 | `Tab` / `Down` | Next field |
 | `Shift+Tab` / `Up` | Previous field |
-| `Left` / `Right` | Change profile (when Profile field is selected) |
-| `Space` | Toggle SSH logging (when Logging field is selected) |
+| `Left` / `Right` | Change protocol/profile or move within text |
+| `Space` | Toggle protocol or SSH logging when selected |
 | `Enter` | Field-dependent action (toggle/cycle/submit) |
 | `Esc` | Cancel and close modal |
 
 Notes:
 
-- Host is required. If empty, the modal shows an error and keeps focus on `Host`.
+- Host is always required.
+- RDP requires `User`.
 - Profile list is discovered from config filenames like `*.cossh-config.yaml` in the active config directory.
 - `default` profile means no `-P` is passed.
-- SSH logging toggle maps to the `-l` behavior for the connection opened from this modal.
+- SSH profile and logging options do not apply to RDP quick connects.
+- For RDP, leave `Password` blank to use the FreeRDP password prompt.
+
+## RDP Credentials Modal
+
+When an RDP host is opened from the TUI, `cossh` may ask for launch-time credentials.
+
+The modal opens when:
+
+- the RDP host has no username, or
+- there is no unlocked vault password available for the launch.
+
+Fields:
+
+- `User` (required)
+- `Domain` (optional)
+- `Port` (optional)
+- `Password` (optional)
+
+Leave `Password` blank to continue with the unlocked vault entry when one is available, or with the FreeRDP password prompt otherwise.
 
 ## Mouse Controls
 
@@ -172,6 +270,7 @@ Host panel:
 - Click a row to select.
 - Click a folder to expand/collapse.
 - Double-click a host to open a tab.
+- Right-click a host, folder, or empty area to open the context menu.
 - Mouse wheel over host list moves selection.
 - Drag host list scrollbar thumb to scroll long lists.
 - Drag vertical divider between host panel and main pane to resize width.

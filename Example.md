@@ -44,12 +44,40 @@ cossh vault unlock
 cossh rdp helpdesk-rdp
 ```
 
+Without `vault_pass`, FreeRDP asks for the password:
+
+```yaml
+inventory:
+  - name: lab-rdp
+    protocol: rdp
+    host: rdp02.example.com
+    user: administrator
+```
+
+```bash
+cossh rdp lab-rdp
+```
+
 ## Override vault entry at launch time
 
 ```bash
 cossh --pass-entry temp_entry ssh prod-fw
 cossh --pass-entry temp_rdp rdp desktop01
 ```
+
+## Edit inventory from the TUI
+
+```bash
+cossh
+```
+
+- `n`: create host
+- `Ctrl+N`: create folder
+- `e`: edit host
+- `Ctrl+C`: duplicate host
+- `Ctrl+X`: move host
+- `Ctrl+R`: rename folder
+- `Ctrl+D`: delete host or folder
 
 ## Non-interactive SSH passthrough
 

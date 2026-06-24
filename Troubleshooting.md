@@ -64,6 +64,29 @@ Fix:
 - Install `xfreerdp3` or `xfreerdp`.
 - Confirm it is on `PATH`.
 
+## RDP username required
+
+Error pattern:
+
+- `RDP username is required`
+- `RDP username cannot be empty`
+
+Fix:
+
+- Set `user` on the inventory host, or
+- pass `cossh rdp --user <user> <target>`, or
+- fill `User` in the TUI RDP credentials modal.
+
+## RDP password prompt appears
+
+This is expected when no vault password is available.
+
+Options:
+
+- Type the password into the FreeRDP prompt.
+- Add `vault_pass: <entry>` to the inventory host and run `cossh vault unlock`.
+- Use `cossh --pass-entry <entry> rdp <target>` for one launch.
+
 ## Inventory parse errors
 
 Error pattern:
@@ -91,7 +114,15 @@ Checks:
 
 - You edited the active config file for the current profile.
 - The file is valid YAML and schema-valid.
-- Watch stderr for `[color-ssh] Config reload failed: ...` messages.
+- Watch stderr or the TUI status toast for `[color-ssh] Config reload failed: ...` messages.
+
+## TUI inventory changes not visible
+
+Checks:
+
+- Confirm the inventory file is valid YAML.
+- Confirm host names remain unique across included files.
+- Watch the TUI status toast for inventory reload errors.
 
 ## Need deeper diagnostics
 

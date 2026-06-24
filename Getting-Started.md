@@ -36,6 +36,7 @@ cossh
 
 - Select a host with arrow keys.
 - Press `Enter` to open a tab.
+- Press `n` to create a host, or `Ctrl+N` to create a folder.
 
 Full keymap: [TUI Guide](https://github.com/karsyboy/color-ssh/wiki/TUI-Guide).
 
@@ -47,12 +48,16 @@ cossh ssh admin@10.0.0.10
 cossh ssh prod-fw
 ```
 
-## 5) First vault + RDP flow
+## 5) First RDP flow
 
 ```bash
-cossh vault add office_rdp
-cossh vault unlock
 cossh rdp desktop01
 ```
 
-`cossh rdp` needs a vault entry either from `vault_pass` in inventory or `--pass-entry`.
+RDP requires a username. Add `user` in inventory or pass `--user`.
+
+For password handling:
+
+- Leave `vault_pass` unset to use the FreeRDP password prompt.
+- Set `vault_pass` for vault-backed auto-login.
+- Use `--pass-entry <name>` to override the vault entry for one launch.

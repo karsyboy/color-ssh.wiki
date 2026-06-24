@@ -75,6 +75,36 @@ Unknown host keys are treated as SSH options.
 - Glob matches are loaded in sorted filename order.
 - Include cycles are detected and skipped safely.
 
+## TUI Editing Behavior
+
+The TUI can create, edit, duplicate, move, and delete hosts and folders.
+
+Host editing:
+
+- New entries are written to the selected inventory source file.
+- Existing entries update known fields and preserve unknown custom keys.
+- Duplicate creates a new entry named `<name> (copy)`.
+- Move writes the host under the selected destination folder.
+- Delete requires confirmation.
+
+Folder editing:
+
+- Create folder writes an empty folder under the selected parent.
+- Rename folder can also move it to a different parent.
+- Delete folder removes all nested hosts and folders after confirmation.
+- Folder names cannot be empty and cannot contain `/`.
+- A folder cannot be moved into itself or one of its descendants.
+
+Folder paths in the editor use this format:
+
+```text
+/
+/Datacenter/
+/Datacenter/Core/
+```
+
+The TUI watches the inventory and included files. When they change on disk, the host tree reloads and shows a status toast.
+
 ## Validation Behavior
 
 - Duplicate host names across merged files are rejected.
